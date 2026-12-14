@@ -46,17 +46,15 @@ $$
 where $\bar{W}$ and $\bar{T}$ are the mean EV waiting and detour times returned by the traffic
 simulator, and $B$ is a construction budget.
 
-**IMA** hybridises three ingredients:
+**IMA** integrates three synergistic components into a closed-loop memetic framework:
 
-| Stage | Purpose |
-|-------|---------|
-| **Surrogate-assisted evolutionary search** (SAEA) | Gaussian-process + random-forest ensemble replaces ~90 % of real simulator evaluations |
-| **Knowledge-guided local search** (KFM) | Rules derived from station utilisation $\rho_j$ and queue wait $W_j$ — self-expansion, neighbour-expansion, demand-split |
-| **Surrogate-free local search** (SKLS) | Greedy charger add/remove steps evaluated by the real simulator only |
+| Component | Role | What it does |
+|-----------|------|--------------|
+| **ESA-GA** (Ensemble Surrogate-Assisted GA) | Global exploration | A genetic algorithm whose fitness evaluations are replaced by an ensemble surrogate (Gaussian process + random forest), drastically reducing reliance on expensive simulations. Only a small fraction of candidates are evaluated by the real simulator and appended to a growing database that periodically retrains the surrogate. |
+| **SKLS** (Simulation Knowledge-guided Local Search) | Local refinement | Starting from the Top-$K$ elite solutions returned by ESA-GA, SKLS perturbs charger counts at **key stations identified from simulation-derived knowledge** — high waiting time, low utilisation, or neighbouring stations — to push solutions toward higher quality. |
+| **KFM** (Knowledge Feedback Mechanism) | Cross-stage information transfer | Extracts reusable search knowledge from the SKLS-refined elite solutions and generates a new initial population for the next ESA-GA iteration. This closes the loop: simulation knowledge $\rightarrow$ local improvement $\rightarrow$ global evolution, enabling continuous reuse of limited evaluation budget. |
 
-The mutation operator is **information-informed**: chargers are added to sites with high wait/
-utilisation, and removed only from sites whose utilisation drops below a threshold. See the paper
-for the full derivation.
+The three components run in an **alternating loop**: ESA-GA explores → SKLS refines the elites → KFM feeds knowledge back → next ESA-GA iteration, until the evaluation budget $E$ is exhausted. See Section IV of the paper for the full derivation and pseudo-code.
 
 ---
 
