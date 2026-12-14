@@ -33,13 +33,13 @@ The problem is a **mixed-integer constrained optimisation**: choose a subset of 
 ($y_{i} \in \{0,1\}$) and assign each open site a charger-count from a discrete ladder
 ($x_{i} \in \{0, \lfloor N_{\max}/2 \rfloor, N_{\max}\}$) to minimise a weighted social cost
 
-$$
+```math
 \min_{y,x} \ \alpha\,C_{\text{inv}}(y,x)
 + \beta\,\bar{W}(y,x)
 + \gamma\,\bar{T}(y,x)
 \quad \text{s.t.} \quad
 C_{\text{inv}} \le B
-$$
+```
 
 where $\bar{W}$ and $\bar{T}$ are the mean EV waiting and detour times returned by the traffic
 simulator, and $B$ is a construction budget.
@@ -221,9 +221,9 @@ full Yancheng run.
 
 The GA / EA fitness is:
 
-$$
+```math
 \text{fitness} = -\Big( w_{1} \cdot C_{\text{inv}} + w_{2} \cdot \bar{W} \cdot \varphi_{\text{time}} + w_{3} \cdot \bar{T} \cdot \varphi_{\text{time}} \Big)
-$$
+```
 
 | Constant | Value | Role |
 |----------|-------|------|
