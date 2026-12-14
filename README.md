@@ -1,7 +1,6 @@
 ﻿# IMA: Informed Memetic Algorithm for Charging Station Planning under Expensive Traffic Simulation
 
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 This repository contains the official implementation of the **optimisation algorithms**
 proposed in our paper — an **Informed Memetic Algorithm (IMA)** for the optimal placement
