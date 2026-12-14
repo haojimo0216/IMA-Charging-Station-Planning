@@ -8,17 +8,6 @@ proposed in our paper — an **Informed Memetic Algorithm (IMA)** for the optima
 and sizing of electric-vehicle charging stations, plus four baseline methods (GA, PSO,
 KLPSO, RCPS).
 
-> ⚠️ **Algorithm-only release.** The traffic simulation engine that provides fitness
-> evaluations is **not included** in this repository — it draws on the open-source V2Sim
-> platform (Qian *et al.*, *IEEE TSG* 2025) and SUMO, and is not a contribution of this work.
-> See [Attribution](#attribution) for the simulator papers, and the stub files under
-> `sim_algorithm_main/` for the interface you must implement to run the algorithms.
-
-If you find this code useful, please cite our paper:
-
-> Jin, Q., *et al*. "Informed Memetic Algorithm for Charging Station Planning under Expensive
-> Traffic Simulation." *IEEE Transactions on Intelligent Transportation Systems*, 2025.
-
 ---
 
 ## Table of Contents
@@ -279,9 +268,3 @@ The traffic--charging simulation component draws on the open-source
 battery-depletion and EV charging-demand models from Abibou *et al.* (2026), Bedogni *et al.*
 (2015), and Liu *et al.* (2024). Our optimisation algorithms (IMA + baselines) are original
 contributions of this work.
-
-The full V2Sim-based simulator source has been **removed from this repository** — only
-interface stubs remain under `sim_algorithm_main/`. See [Installation Section 2](#2-traffic-simulator-you-must-provide-this)
-if you need to plug in your own simulator.
-
-If you use this code, please cite both our paper and the modelling papers above.
