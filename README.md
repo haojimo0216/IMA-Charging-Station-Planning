@@ -1,13 +1,23 @@
-# IMA: Informed Memetic Algorithm for Charging Station Planning under Expensive Traffic Simulation
+﻿# IMA: Informed Memetic Algorithm for Charging Station Planning under Expensive Traffic Simulation
 
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![SUMO](https://img.shields.io/badge/SUMO-1.20+-brightgreen.svg)](https://sumo.dlr.de/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-This repository contains the official implementation of an **Informed Memetic Algorithm (IMA)**
-for the optimal placement and sizing of electric-vehicle charging stations. The framework wraps a
-**surrogate-assisted evolutionary algorithm** with **information-guided local search** and operates
-over an expensive **traffic microsimulation** (built on SUMO) — where a single fitness evaluation
-can take minutes to hours.
+This repository contains the official implementation of the **optimisation algorithms**
+proposed in our paper — an **Informed Memetic Algorithm (IMA)** for the optimal placement
+and sizing of electric-vehicle charging stations, plus four baseline methods (GA, PSO,
+KLPSO, RCPS).
+
+> ⚠️ **Algorithm-only release.** The traffic simulation engine that provides fitness
+> evaluations is **not included** in this repository — it draws on the open-source V2Sim
+> platform (Qian *et al.*, *IEEE TSG* 2025) and SUMO, and is not a contribution of this work.
+> See [Attribution](#attribution) for the simulator papers, and the stub files under
+> `sim_algorithm_main/` for the interface you must implement to run the algorithms.
+
+If you find this code useful, please cite our paper:
+
+> Jin, Q., *et al*. "Informed Memetic Algorithm for Charging Station Planning under Expensive
+> Traffic Simulation." *IEEE Transactions on Intelligent Transportation Systems*, 2025.
 
 ---
 
@@ -61,53 +71,38 @@ IMA_10node/
 ├── path_manager.py                   # Absolute / relative path constants
 │
 ├── sim_10nodes/
-│   ├── Algorithm/                    # ★ All optimisation algorithms live here
+│   ├── Algorithm/                    # ★ All optimisation algorithms (OUR CONTRIBUTION)
 │   │   ├── IMA.py                    #   Core proposed method (main entry point)
 │   │   ├── GA.py                     #   Genetic Algorithm baseline
 │   │   ├── PSO.py                    #   Particle Swarm Optimisation baseline
 │   │   ├── KLPSO.py                  #   Knowledge-guided LPSO baseline
 │   │   ├── RCPS.py                   #   Random Construction + Pattern Search
-│   │   ├── klm_fnn.py                #   KLM-FNN surrogate helper used by RCPS
-│   │   └── Weight_Sensitivity_Analysis/   # Auxiliary scripts
+│   │   └── klm_fnn.py                #   KLM-FNN surrogate helper used by RCPS
 │   │
 │   └── sim_main/
 │       └── sim_algorithm_main/
-│           ├── sim/                  # ★ Core simulator package (import sim.*)
-│           │   ├── traffic/          #   Vehicle dispatch, station routing
-│           │   ├── statistics/        #   Output parsing (wait-time, detour)
-│           │   ├── plugins/          #   Observer plugins (OCUR, PDN, OCUR, v2g)
-│           │   └── sim_core.py        #   24-hour traffic generator
-│           ├── sim_single.py         #   ⭐ One-shot simulation entrypoint
-│           ├── cases/std_37nodes/     #   10-node test scenario (SUMO net + trips)
-│           └── requirements.txt      #   sim_algorithm_main own deps
+│           ├── sim_single.py         # ⚠️  Stub — implement work() yourself
+│           ├── SAEA_FIT_NO_PARRELL.py # ⚠️  Stub — FitnessLS wrapper (sequential)
+│           ├── SAEA_FIT_PARRELL.py   # ⚠️  Stub — FitnessEVCL wrapper (parallel)
+│           └── cases/std_37nodes/    #   10-node test scenario (SUMO net + trips)
 │
 └── cases/                            # ★ Real-world case studies (proposed paper scenarios)
     ├── Yancheng/                     #   Yancheng, Jiangsu — 50 CS candidates
-    │
     └── Panyu/                        #   Panyu, Guangzhou — 50 CS candidates
+```
 
 ### Where to start?
 
-- **Run the proposed method** → `python sim_10nodes/Algorithm/IMA.py`
-- **Run a baseline** → `python sim_10nodes/Algorithm/GA.py` (or `PSO.py`, `KLPSO.py`, `RCPS.py`)
-- **Understand the simulator** → `sim_10nodes/sim_main/sim_algorithm_main/sim_single.py`
-- **Change parameters / switch scenario** → `parameter_manager_*.py` (one file per scenario) + `path_manager.py`
+- **Read the paper first** — Section IV describes the three IMA components (ESA-GA, SKLS, KFM)
+- **Understand the algorithms** → `sim_10nodes/Algorithm/IMA.py` (and GA.py / PSO.py / ...)
+- **Plug in your simulator** → `sim_10nodes/sim_main/sim_algorithm_main/sim_single.py`
+- **Change parameters / switch scenario** → `parameter_manager_10node.py` + `path_manager.py`
 
 ---
 
 ## Installation
 
-### 1. SUMO traffic simulator (required)
-
-Download and install [SUMO ≥ 1.20](https://sumo.dlr.de/docs/Installing.html). IMA relies on SUMO
-for vehicle routing, queuing, and detour-time measurement. After installation, make sure
-`%SUMO_HOME%` (or `$SUMO_HOME` on Linux) points to the SUMO root directory and that `sumo` and
-`sumo-gui` are on your `PATH`.
-
-The `traci`, `sumolib`, and `libsumo` Python modules are **shipped with SUMO itself** — they are
-not installable from PyPI. They are imported automatically once SUMO is on your `PATH`.
-
-### 2. Python dependencies
+### 1. Python dependencies
 
 ```bash
 # Create and activate a virtual environment (recommended)
@@ -121,30 +116,55 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The hard scientific stack is `numpy scipy matplotlib pandas scikit-learn`. Optional visualisation
-and deep-learning helpers (`pyecharts`, `tensorflow`, `xgboost`, etc.) are only needed for the
-baselines and plotting scripts listed in the paper's appendix.
+Core stack: `numpy scipy matplotlib pandas scikit-learn`. Optional helpers
+(`tensorflow`, `xgboost`, etc.) are only needed for RCPS and plotting scripts.
+
+### 2. Traffic simulator (**you must provide this**)
+
+The optimisation algorithms call `sim_single.work()` to evaluate candidate solutions.
+This repository ships a **stub only**. You must implement this function using your own
+simulator — or use the V2Sim + SUMO combination described in the Attribution section.
+
+**Interface to implement:**
+
+```python
+# sim_single.py — implement this function
+def work(pars: dict) -> tuple[dict, float]:
+    """
+    Run one simulation evaluation and return:
+        wait_time_dict : dict mapping EV_id -> waiting time (minutes)
+        sum_travel_time : float, total travel / detour time (minutes)
+    """
+    raise NotImplementedError
+```
+
+If you use SUMO (recommended), install [SUMO ≥ 1.20](https://sumo.dlr.de/docs/Installing.html)
+and ensure `sumo` / `sumo-gui` are on your `PATH`. The `traci`, `sumolib`, and `libsumo`
+modules are shipped with SUMO itself.
 
 ### 3. Smoke test
 
 ```bash
-python -c "from sim_10nodes.sim_main.sim_algorithm_main.sim_single import work; print('OK')"
-python -c "import traci, sumolib; print('SUMO OK')"
+# Verify algorithm imports work (no simulator needed)
+python -c "from sim_10nodes.Algorithm.IMA import *; print('IMA OK')"
+python -c "from sim_10nodes.sim_main.sim_algorithm_main.sim_single import work; print('Stub OK')"
 ```
-
-Both commands should print their expected output with no errors.
 
 ---
 
 ## Quick Start
 
+> ⚠️ **You must implement `sim_single.work()` first** — see Installation Section 2.
+> The algorithms import successfully without a simulator, but fitness evaluation
+> will raise `NotImplementedError` until you plug one in.
+
 All algorithm scripts live under `sim_10nodes/Algorithm/`. They share the same CLI surface:
 
 ```bash
-# Run IMA (default configuration, wall-clock budget specified per scenario)
+# Run IMA (proposed method)
 python sim_10nodes/Algorithm/IMA.py
 
-# Or run any baseline with the same interface
+# Or run any baseline
 python sim_10nodes/Algorithm/GA.py
 python sim_10nodes/Algorithm/PSO.py
 python sim_10nodes/Algorithm/KLPSO.py
@@ -252,12 +272,35 @@ mechanism differs, making the comparison strictly fair.
 
 ## Attribution
 
-The traffic--charging simulation component draws on the open-source
-[**V2Sim**](https://github.com/fmy-xfk/v2sim) platform (Qian *et al.*, *IEEE TSG* 2025,
-[DOI:10.1109/TSG.2025.3560976](https://doi.org/10.1109/TSG.2025.3560976)) built on
-[SUMO](https://sumo.dlr.de/) + [TraCI](https://sumo.dlr.de/docs/TraCI.html), and on the
-battery-depletion and EV charging-demand models from Abibou *et al.* (2026), Bedogni *et al.*
-(2015), and Liu *et al.* (2024). Our optimisation algorithms (IMA + baselines) are original
-contributions of this work.
+### What this repository contains
 
-If you use this code, please cite both our paper and the modelling papers above.
+✅ **Original contributions of this work:**
+- The **IMA algorithm** (ESA-GA + SKLS + KFM) — `sim_10nodes/Algorithm/IMA.py`
+- Four **baseline algorithms** (GA, PSO, KLPSO, RCPS) — `sim_10nodes/Algorithm/*.py`
+- **Hyperparameter configurations** — `parameter_manager_*.py`, `path_manager.py`
+- **Real-world scenario data** — `cases/Yancheng/` and `cases/Panyu/`
+
+❌ **NOT included (and not our contribution):**
+- The traffic simulation engine — originally based on [**V2Sim**](https://github.com/fmy-xfk/v2sim)
+  (Qian *et al.*, *IEEE Transactions on Smart Grid*, 2025,
+  [DOI: 10.1109/TSG.2025.3560976](https://doi.org/10.1109/TSG.2025.3560976)), built on
+  [SUMO](https://sumo.dlr.de/) + [TraCI](https://sumo.dlr.de/docs/TraCI.html). The full
+  simulator source (traffic dispatch, queuing model, plugin system, statistics engine,
+  probability tables) has been removed from this repository — only interface stubs remain.
+
+### Papers to cite
+
+If you use this code, please cite **both** our paper and the simulator papers:
+
+1. **Our algorithm paper** (main citation):
+   > Jin, Q., *et al*. "Informed Memetic Algorithm for Charging Station Planning under
+   > Expensive Traffic Simulation." *IEEE Transactions on Intelligent Transportation Systems*, 2025.
+
+2. **V2Sim / traffic modeling** (for the simulator engine):
+   > Qian, X., *et al*. "V2Sim: An Open-Source Simulator for EV Charging Station Planning
+   > and Operation." *IEEE Transactions on Smart Grid*, vol. 16, no. 1, pp. 437–447, 2025.
+
+3. **EV charging-demand and battery-depletion models** (used within the simulator):
+   > Abibou, M., *et al*. "Real-time EV charging management for parking lots." (2026)
+   > Bedogni, L., *et al*. "An electric vehicle charging scenario simulator." (2015)
+   > Liu, H., *et al*. "EV charging demand modeling under uncertainty." (2024)
