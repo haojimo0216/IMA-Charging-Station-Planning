@@ -30,11 +30,11 @@ If you find this code useful, please cite our paper (placeholder):
 ## Method Overview
 
 The problem is a **mixed-integer constrained optimisation**: choose a subset of *N* candidate sites
-($y_i \in \{0,1\}$) and assign each open site a charger-count from a discrete ladder
-($x_i \in \{0, \lfloor N_{\max}/2 \rfloor, N_{\max}\}$) to minimise a weighted social cost
+($y_{i} \in \{0,1\}$) and assign each open site a charger-count from a discrete ladder
+($x_{i} \in \{0, \lfloor N_{\max}/2 \rfloor, N_{\max}\}$) to minimise a weighted social cost
 
 $$
-\min_{y,x} \quad \alpha\,C_{\text{inv}}(y,x)
+\min_{y,x} \ \alpha\,C_{\text{inv}}(y,x)
 + \beta\,\bar{W}(y,x)
 + \gamma\,\bar{T}(y,x)
 \quad \text{s.t.} \quad
@@ -222,19 +222,19 @@ full Yancheng run.
 The GA / EA fitness is:
 
 $$
-\text{fitness} = -\Big( w_1 \cdot C_{\text{inv}} + w_2 \cdot \bar{W} \cdot \varphi_{\text{time}} + w_3 \cdot \bar{T} \cdot \varphi_{\text{time}} \Big)
+\text{fitness} = -\Big( w_{1} \cdot C_{\text{inv}} + w_{2} \cdot \bar{W} \cdot \varphi_{\text{time}} + w_{3} \cdot \bar{T} \cdot \varphi_{\text{time}} \Big)
 $$
 
 | Constant | Value | Role |
 |----------|-------|------|
-| `INVEST_ALPHA` ($w_1$) | `0.1` | Investment-cost weight |
-| `VALUE_OF_WAIT_TIME` ($w_2$) | `10` | Wait-time weight |
-| `VALUE_OF_TRAVEL_TIME` ($w_3$) | `0.1` | Detour-time weight |
+| `INVEST_ALPHA` ($w_{1}$) | `0.1` | Investment-cost weight |
+| `VALUE_OF_WAIT_TIME` ($w_{2}$) | `10` | Wait-time weight |
+| `VALUE_OF_TRAVEL_TIME` ($w_{3}$) | `0.1` | Detour-time weight |
 | `VALUE_OF_TIME` ($\varphi_{\text{time}}$) | `0.25` | Time-to-money rate (CNY / min) |
 
 Changing any of these constants and re-running `IMA.py` is sufficient to reproduce the
 **10-node quick-start** experiments. To reproduce the paper's main results (five Yancheng
-instances with $N_c \in \{50, 80, 120\}$ and $|V| \in \{3000, 6000, 10000\}$), edit the
+instances with $N_{c} \in \{50, 80, 120\}$ and $|V| \in \{3000, 6000, 10000\}$), edit the
 corresponding `parameter_manager_*.py` file and update `path_manager.py` to point to the
 correct SUMO case directory.
 
