@@ -2,7 +2,6 @@
 
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![SUMO](https://img.shields.io/badge/SUMO-1.20+-brightgreen.svg)](https://sumo.dlr.de/)
-[![License](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](LICENSE)
 
 This repository contains the official implementation of an **Informed Memetic Algorithm (IMA)**
 for the optimal placement and sizing of electric-vehicle charging stations. The framework wraps a
@@ -25,7 +24,6 @@ If you find this code useful, please cite our paper (placeholder):
 - [Quick Start](#quick-start)
 - [Configuration](#configuration)
 - [Baselines](#baselines)
-- [License](#license)
 
 ---
 
@@ -269,13 +267,3 @@ battery-depletion and EV charging-demand models from Abibou *et al.* (2026), Bed
 contributions of this work.
 
 If you use this code, please cite both our paper and the modelling papers above.
-
-***
-
-## License
-
-**Algorithm layer** (`sim_10nodes/Algorithm/`): Apache License 2.0.
-
-**Simulation layer** (`sim_10nodes/sim_main/sim_algorithm_main/`): BSD 3-Clause — see the
-[LICENSE](file:///d:/金卿瑞/项目1_IMA/Informed_Memetic_Algorithm_for_Charging_Station_Planning_under_Expensive_Traffic_Simulation/IMA_10node/sim_10nodes/sim_main/sim_algorithm_main/LICENSE)
-in that folder.
