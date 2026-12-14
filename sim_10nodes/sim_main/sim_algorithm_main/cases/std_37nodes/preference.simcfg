@@ -1,0 +1,23 @@
+{
+    "start_time": 0,
+    "end_time": 172800,
+    "traffic_step": 60,
+    "seed": 0,
+    "routing_method": "CH",
+    "load_state": false,
+    "save_state_on_abort": false,
+    "save_state_on_finish": false,
+    "copy_state": false,
+    "visualize": false,
+    "force_caching": false,
+    "stats": [
+        "fcs",
+        "scs",
+        "ev",
+        "gen",
+        "bus",
+        "line",
+        "pvw",
+        "ess"
+    ]
+}

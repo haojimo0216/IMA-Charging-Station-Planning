@@ -1,0 +1,59 @@
+# =====================================================================
+# Requirements  —  IMA (Informed Memetic Algorithm) for Charging Station
+#                  Planning under Expensive Traffic Simulation
+# =====================================================================
+# Python >= 3.9
+#
+# Install SUMO first (traffic simulator):
+#   https://sumo.dlr.de/docs/Installing.html
+#   SUMO ships with traci, sumolib, and libsumo (NOT on PyPI).
+#
+# The project's own internal packages live under sim_main/sim_algorithm_main/
+# and are imported as sim.* — do NOT pip install them.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# HARD DEPENDENCIES — required to run the core algorithm experiments
+# ---------------------------------------------------------------------
+numpy>=1.21
+scipy>=1.7
+matplotlib>=3.5
+pandas>=1.3
+scikit-learn>=1.0
+torch>=1.10
+xgboost>=1.5
+cma>=3.0
+deap>=1.3
+
+
+# ---------------------------------------------------------------------
+# OPTIONAL — only used in specific scripts / visualisation / GUI
+# ---------------------------------------------------------------------
+# Plotting
+seaborn>=0.12
+openpyxl>=3.0
+pyecharts>=1.9
+
+# Optimisation solvers (used by fgui/mainbox.py and RCPS)
+cvxpy>=1.2
+ecos>=2.0
+
+# Misc utilities
+requests>=2.27
+joblib>=1.1
+ordered-set>=4.0
+packaging>=21.0
+Pillow>=9.0
+pyDOE>=0.3
+
+# Deep learning baseline (sim/sim_core.py, optional)
+tensorflow>=2.8
+
+
+# ---------------------------------------------------------------------
+# SUMO ECOSYSTEM — installed via SUMO distribution, NOT PyPI
+# ---------------------------------------------------------------------
+# traci
+# sumolib
+# libsumo

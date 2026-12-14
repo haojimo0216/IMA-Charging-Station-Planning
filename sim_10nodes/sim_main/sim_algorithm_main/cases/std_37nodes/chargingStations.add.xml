@@ -1,0 +1,34 @@
+<additional>
+    <chargingStation
+        id="fcs_CS2"
+        lane="CS2_0"
+        startPos="20"
+        endPos="30"
+        power="100000"
+        efficiency="0.9"
+        chargeDelay="1"/>
+    <chargingStation
+        id="fcs_CS7"
+        lane="CS7_0"
+        startPos="20"
+        endPos="30"
+        power="100000"
+        efficiency="0.9"
+        chargeDelay="1"/>
+    <chargingStation
+        id="fcs_CS8"
+        lane="CS8_0"
+        startPos="20"
+        endPos="30"
+        power="100000"
+        efficiency="0.9"
+        chargeDelay="1"/>
+    <chargingStation
+        id="fcs_CS9"
+        lane="CS9_0"
+        startPos="20"
+        endPos="30"
+        power="100000"
+        efficiency="0.9"
+        chargeDelay="1"/>
+</additional>
