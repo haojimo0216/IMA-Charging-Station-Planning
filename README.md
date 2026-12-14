@@ -272,35 +272,16 @@ mechanism differs, making the comparison strictly fair.
 
 ## Attribution
 
-### What this repository contains
+The traffic--charging simulation component draws on the open-source
+[**V2Sim**](https://github.com/fmy-xfk/v2sim) platform (Qian *et al.*, *IEEE TSG* 2025,
+[DOI:10.1109/TSG.2025.3560976](https://doi.org/10.1109/TSG.2025.3560976)) built on
+[SUMO](https://sumo.dlr.de/) + [TraCI](https://sumo.dlr.de/docs/TraCI.html), and on the
+battery-depletion and EV charging-demand models from Abibou *et al.* (2026), Bedogni *et al.*
+(2015), and Liu *et al.* (2024). Our optimisation algorithms (IMA + baselines) are original
+contributions of this work.
 
-✅ **Original contributions of this work:**
-- The **IMA algorithm** (ESA-GA + SKLS + KFM) — `sim_10nodes/Algorithm/IMA.py`
-- Four **baseline algorithms** (GA, PSO, KLPSO, RCPS) — `sim_10nodes/Algorithm/*.py`
-- **Hyperparameter configurations** — `parameter_manager_*.py`, `path_manager.py`
-- **Real-world scenario data** — `cases/Yancheng/` and `cases/Panyu/`
+The full V2Sim-based simulator source has been **removed from this repository** — only
+interface stubs remain under `sim_algorithm_main/`. See [Installation Section 2](#2-traffic-simulator-you-must-provide-this)
+if you need to plug in your own simulator.
 
-❌ **NOT included (and not our contribution):**
-- The traffic simulation engine — originally based on [**V2Sim**](https://github.com/fmy-xfk/v2sim)
-  (Qian *et al.*, *IEEE Transactions on Smart Grid*, 2025,
-  [DOI: 10.1109/TSG.2025.3560976](https://doi.org/10.1109/TSG.2025.3560976)), built on
-  [SUMO](https://sumo.dlr.de/) + [TraCI](https://sumo.dlr.de/docs/TraCI.html). The full
-  simulator source (traffic dispatch, queuing model, plugin system, statistics engine,
-  probability tables) has been removed from this repository — only interface stubs remain.
-
-### Papers to cite
-
-If you use this code, please cite **both** our paper and the simulator papers:
-
-1. **Our algorithm paper** (main citation):
-   > Jin, Q., *et al*. "Informed Memetic Algorithm for Charging Station Planning under
-   > Expensive Traffic Simulation." *IEEE Transactions on Intelligent Transportation Systems*, 2025.
-
-2. **V2Sim / traffic modeling** (for the simulator engine):
-   > Qian, X., *et al*. "V2Sim: An Open-Source Simulator for EV Charging Station Planning
-   > and Operation." *IEEE Transactions on Smart Grid*, vol. 16, no. 1, pp. 437–447, 2025.
-
-3. **EV charging-demand and battery-depletion models** (used within the simulator):
-   > Abibou, M., *et al*. "Real-time EV charging management for parking lots." (2026)
-   > Bedogni, L., *et al*. "An electric vehicle charging scenario simulator." (2015)
-   > Liu, H., *et al*. "EV charging demand modeling under uncertainty." (2024)
+If you use this code, please cite both our paper and the modelling papers above.
