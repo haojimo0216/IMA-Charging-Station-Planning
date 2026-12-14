@@ -232,7 +232,7 @@ $$
 |----------|-------|------|
 | `INVEST_ALPHA` ($w_1$) | `0.1` | Investment-cost weight |
 | `VALUE_OF_WAIT_TIME` ($w_2$) | `10` | Wait-time weight |
-| `VALUE_OF_TRAVEL_TIME` ($w_3$) | `0.01` | Detour-time weight |
+| `VALUE_OF_TRAVEL_TIME` ($w_3$) | `0.1` | Detour-time weight |
 | `VALUE_OF_TIME` ($\varphi_{\text{time}}$) | `0.25` | Time-to-money rate (CNY / min) |
 
 Changing any of these constants and re-running `IMA.py` is sufficient to reproduce the
