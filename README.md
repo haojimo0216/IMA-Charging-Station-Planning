@@ -8,6 +8,7 @@ for the optimal placement and sizing of electric-vehicle charging stations. The 
 **surrogate-assisted evolutionary algorithm** with **information-guided local search** and operates
 over an expensive **traffic microsimulation** (built on SUMO) — where a single fitness evaluation
 can take minutes to hours.
+
 ---
 
 ## Table of Contents
