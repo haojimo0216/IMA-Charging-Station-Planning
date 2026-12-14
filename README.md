@@ -119,7 +119,7 @@ pip install -r requirements.txt
 Core stack: `numpy scipy matplotlib pandas scikit-learn`. Optional helpers
 (`tensorflow`, `xgboost`, etc.) are only needed for RCPS and plotting scripts.
 
-### 2. Traffic simulator (**you must provide this**)
+### 2. Traffic simulator
 
 The optimisation algorithms call `sim_single.work()` to evaluate candidate solutions.
 This repository ships a **stub only**. You must implement this function using your own
