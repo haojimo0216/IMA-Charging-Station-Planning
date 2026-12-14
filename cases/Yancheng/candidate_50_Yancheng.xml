@@ -1,0 +1,753 @@
+<?xml version="1.0" ?>
+<root>
+  <fcs name="fcs_-1050551873" edge="-1050551873" slots="10" bus="B3_14" x="16275.8" y="29727.0">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-198710135#1" edge="-198710135#1" slots="10" bus="B2_28" x="13873.2" y="23898.2">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-297305079#0" edge="-297305079#0" slots="10" bus="B2_27" x="16124.1" y="22262.5">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-297905340#0" edge="-297905340#0" slots="10" bus="B2_28" x="14871.5" y="23231.0">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-353238487" edge="-353238487" slots="10" bus="B3_28" x="22762.5" y="27276.2">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-353238497#4" edge="-353238497#4" slots="10" bus="B0_17" x="18374.5" y="19366.0">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-431599637#12" edge="-431599637#12" slots="10" bus="B2_6" x="11753.1" y="19488.6">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-463638341#1" edge="-463638341#1" slots="10" bus="B0_18" x="16622.4" y="19079.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-464078883#1" edge="-464078883#1" slots="10" bus="B2_30" x="13063.3" y="26896.1">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-539226214#4" edge="-539226214#4" slots="10" bus="B2_26" x="13814.9" y="22107.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-652196712#1" edge="-652196712#1" slots="10" bus="B2_22" x="15985.1" y="17894.3">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_-972905121#2" edge="-972905121#2" slots="10" bus="B0_18" x="17731.8" y="18695.8">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_1113574525#2" edge="1113574525#2" slots="10" bus="B3_8" x="17943.3" y="23399.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_1184565343#1" edge="1184565343#1" slots="10" bus="B2_25" x="16521.3" y="20053.1">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_122605014#15" edge="122605014#15" slots="10" bus="B2_22" x="16937.8" y="18239.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_122605049#5" edge="122605049#5" slots="10" bus="B2_26" x="13938.7" y="20717.0">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_190344533#38" edge="190344533#38" slots="10" bus="B3_25" x="16388.6" y="16869.3">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_353238481#6" edge="353238481#6" slots="10" bus="B3_30" x="22983.0" y="22540.4">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_353238497#9" edge="353238497#9" slots="10" bus="B0_16" x="18874.2" y="18016.6">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_416896039#13" edge="416896039#13" slots="10" bus="B3_8" x="19069.6" y="23130.8">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_416896039#15" edge="416896039#15" slots="10" bus="B3_8" x="19170.3" y="22922.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_416929754#29" edge="416929754#29" slots="10" bus="B2_6" x="12826.6" y="19142.2">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_416929825#1" edge="416929825#1" slots="10" bus="B3_4" x="22961.4" y="18476.8">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_416929873#4" edge="416929873#4" slots="10" bus="B3_27" x="18321.0" y="25662.6">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_416935552#12" edge="416935552#12" slots="10" bus="B3_25" x="17621.7" y="16777.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_416935552#14" edge="416935552#14" slots="10" bus="B3_25" x="17645.4" y="16074.4">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_427189024#1" edge="427189024#1" slots="10" bus="B3_6" x="22392.6" y="22197.6">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_431490036#14" edge="431490036#14" slots="10" bus="B3_25" x="16426.2" y="17439.6">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_463638341#2" edge="463638341#2" slots="10" bus="B3_25" x="17561.8" y="17560.1">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_468686651#1" edge="468686651#1" slots="10" bus="B3_7" x="19557.3" y="20596.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_468686660#0" edge="468686660#0" slots="10" bus="B3_6" x="21128.2" y="22076.1">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_468686661#6" edge="468686661#6" slots="10" bus="B3_6" x="21755.8" y="22949.9">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_468686891#5" edge="468686891#5" slots="10" bus="B2_24" x="14487.4" y="18746.5">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_538751592#1" edge="538751592#1" slots="10" bus="B3_8" x="18830.2" y="22860.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_539225481#0" edge="539225481#0" slots="10" bus="B2_24" x="15369.7" y="18882.9">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_539226214#0" edge="539226214#0" slots="10" bus="B2_7" x="12290.7" y="22275.2">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_539240851#1" edge="539240851#1" slots="10" bus="B2_7" x="11631.8" y="22824.2">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_548563038#11" edge="548563038#11" slots="10" bus="B3_32" x="24051.3" y="20155.1">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_548563045#10" edge="548563045#10" slots="10" bus="B3_6" x="21512.7" y="21272.3">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_758110218#6" edge="758110218#6" slots="10" bus="B0_17" x="17609.8" y="20081.2">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_758115506#22" edge="758115506#22" slots="10" bus="B2_21" x="14383.7" y="16926.3">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_82251573#10" edge="82251573#10" slots="10" bus="B3_25" x="17541.7" y="16750.6">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_82251575#3" edge="82251575#3" slots="10" bus="B0_18" x="17519.9" y="19543.7">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_85428397#11" edge="85428397#11" slots="10" bus="B2_27" x="15279.7" y="21683.6">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_967786564" edge="967786564" slots="10" bus="B3_8" x="19310.0" y="23512.2">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_967793060#1-AddedOffRampEdge" edge="967793060#1-AddedOffRampEdge" slots="10" bus="B2_25" x="17708.2" y="21127.8">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_967796724#2" edge="967796724#2" slots="10" bus="B3_26" x="20211.5" y="23596.8">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_972905123#1" edge="972905123#1" slots="10" bus="B0_15" x="19122.5" y="16706.3">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_986136556#0" edge="986136556#0" slots="10" bus="B3_5" x="22319.9" y="20309.0">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+  <fcs name="fcs_986146305#0" edge="986146305#0" slots="10" bus="B2_26" x="14079.4" y="20040.1">
+    
+  
+    <pbuy>
+      
+    
+      <item btime="0" price="1.0"/>
+      
+  
+    </pbuy>
+    
+
+  </fcs>
+  
+
+</root>

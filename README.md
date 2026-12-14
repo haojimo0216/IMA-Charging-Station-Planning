@@ -89,6 +89,28 @@ IMA_10node/
 │           ├── fgui/                 #   Optional PyQt GUI
 │           └── requirements.txt      #   sim_algorithm_main own deps
 │
+├── cases/                            # ★ Real-world case studies (proposed paper scenarios)
+│   ├── Yancheng/                     #   Yancheng, Jiangsu — 50 FCS candidates
+│   │   ├── osm.net.xml.gz            #   SUMO network (OSM-derived, gzipped)
+│   │   ├── candidate_50_Yancheng.xml #   Candidate site set
+│   │   ├── std_Yancheng.fcs.xml      #   Fixed charging stations (existing infrastructure)
+│   │   ├── std_Yancheng.scs.xml      #   Slow charging stations
+│   │   ├── std_Yancheng.veh.xml.gz   #   24-h traffic demand (gzipped)
+│   │   ├── osm.sumocfg               #   SUMO configuration
+│   │   ├── plugins.plg.xml           #   Plugin manager config
+│   │   └── ...                       #   Additional cfg / netccfg / polycfg files
+│   │
+│   └── Panyu/                        #   Panyu, Guangzhou — 50 FCS candidates
+│       ├── osm.net.xml.gz            #   SUMO network (OSM-derived, gzipped)
+│       ├── Panyu_FCS_candidates_50.csv  #   Candidate site coordinates
+│       ├── map.osm                   #   Raw OSM extract (geographic names in zh)
+│       ├── std_Panyu.fcs.xml         #   Fixed charging stations
+│       ├── std_Panyu.scs.xml         #   Slow charging stations
+│       ├── std_Panyu.veh.xml.gz      #   24-h traffic demand (gzipped)
+│       ├── osm.sumocfg               #   SUMO configuration
+│       ├── plugins.plg.xml           #   Plugin manager config
+│       └── ...                       #   Additional cfg / netccfg / polycfg files
+│
 └── sim_saea_10nodes_congestion/      # Alternative scenario: peak-hour congestion plugin
 ```
 

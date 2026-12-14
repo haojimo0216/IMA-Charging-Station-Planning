@@ -32,3 +32,5 @@ results/
 saved_state/
 *.clog
 *.gz
+# but allow gzipped SUMO network / traffic data under cases/
+!cases/**/*.gz
