@@ -90,9 +90,9 @@ IMA_10node/
 │           └── requirements.txt      #   sim_algorithm_main own deps
 │
 ├── cases/                            # ★ Real-world case studies (proposed paper scenarios)
-│   ├── Yancheng/                     #   Yancheng, Jiangsu — 50 CS candidates
-│   │
-│   └── Panyu/                        #   Panyu, Guangzhou — 50 CS candidates
+    ├── Yancheng/                     #   Yancheng, Jiangsu — 50 CS candidates
+    │
+    └── Panyu/                        #   Panyu, Guangzhou — 50 CS candidates
 
 ### Where to start?
 
