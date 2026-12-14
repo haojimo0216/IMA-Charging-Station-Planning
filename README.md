@@ -250,7 +250,7 @@ mechanism differs, making the comparison strictly fair.
 
 | File | Method | Key Mechanism |
 |------|--------|---------------|
-| `IMA.py` | **IMA (proposed)** | SAEA + KFM informed local search |
+| `IMA.py` | **IMA (proposed)** | ESA-GA + SKLS + KFM informed local search |
 | `GA.py` | Genetic Algorithm | Blind crossover + mutation (no surrogate, no local search) |
 | `PSO.py` | Particle Swarm | Inertia-weighted velocity update |
 | `KLPSO.py` | Knowledge-guided LPSO | PSO + heuristic charger rebalancing |
