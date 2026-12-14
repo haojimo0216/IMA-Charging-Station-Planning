@@ -8,12 +8,6 @@ for the optimal placement and sizing of electric-vehicle charging stations. The 
 **surrogate-assisted evolutionary algorithm** with **information-guided local search** and operates
 over an expensive **traffic microsimulation** (built on SUMO) — where a single fitness evaluation
 can take minutes to hours.
-
-If you find this code useful, please cite our paper (placeholder):
-
-> Jin, Q., *et al*. "Informed Memetic Algorithm for Charging Station Planning under Expensive
-> Traffic Simulation." *IEEE Transactions on Intelligent Transportation Systems*, 2025.
-
 ---
 
 ## Table of Contents
