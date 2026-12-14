@@ -84,10 +84,9 @@ IMA_10node/
 │           │   └── sim_core.py        #   24-hour traffic generator
 │           ├── sim_single.py         #   ⭐ One-shot simulation entrypoint
 │           ├── cases/std_37nodes/     #   10-node test scenario (SUMO net + trips)
-│           ├── fgui/                 #   Optional PyQt GUI
 │           └── requirements.txt      #   sim_algorithm_main own deps
 │
-├── cases/                            # ★ Real-world case studies (proposed paper scenarios)
+└── cases/                            # ★ Real-world case studies (proposed paper scenarios)
     ├── Yancheng/                     #   Yancheng, Jiangsu — 50 CS candidates
     │
     └── Panyu/                        #   Panyu, Guangzhou — 50 CS candidates
