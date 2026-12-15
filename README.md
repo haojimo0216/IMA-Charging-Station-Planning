@@ -258,6 +258,20 @@ mechanism differs, making the comparison strictly fair.
 
 ---
 
+## Data Sources and Licensing
+
+The Panyu road network data are derived from OpenStreetMap
+(© OpenStreetMap contributors).
+
+The original and derived OpenStreetMap road network data
+are distributed under the Open Database License (ODbL) v1.0.
+
+For further information, see:
+- https://www.openstreetmap.org/copyright
+- https://opendatacommons.org/licenses/odbl/1-0/
+  
+---
+
 ## Attribution
 
 The traffic--charging simulation component draws on the open-source
