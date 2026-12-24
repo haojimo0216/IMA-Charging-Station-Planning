@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Simulation outputs / logs / results
+add_exp_*/
+results/
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
