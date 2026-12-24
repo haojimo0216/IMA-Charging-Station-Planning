@@ -7,7 +7,8 @@ IMA optimises the siting and sizing of electric-vehicle charging stations when e
 layout has to be scored by a microscopic traffic–charging simulation. A layout is a vector
 $x \in \{0,1,2\}^{N_c}$ over the candidate sites (no station / intermediate / maximum number of
 piles), and the objective is a weighted social cost — construction investment plus EV waiting and
-detour time — subject to a construction budget. 
+detour time — subject to a construction budget. This repository provides the **10-3k-37node**
+instance: 10 candidate sites, 3 000 EVs and a 37-node road network.
 
 ## Method
 
@@ -34,8 +35,7 @@ The three stages repeat until the evaluation budget is exhausted.
 | `sim_main/sim_algorithm_main/cases/std_37nodes/` | 10-site instance: 37-node network, grid, EV demand |
 | `parameter_manager_10node.py` | All tunable parameters |
 
-The released instance has 10 candidate sites (CS1–CS10), a pile ladder of $\{0, 15, 30\}$,
-3 000 EVs over one day and a 15-min simulation step.
+The instance uses a pile ladder of $\{0, 15, 30\}$ and simulates one day at a 15-min step.
 
 ## Install and run
 
