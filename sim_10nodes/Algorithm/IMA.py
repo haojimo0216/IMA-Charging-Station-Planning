@@ -18,7 +18,15 @@ import os
 os.environ["PYTHONUNBUFFERED"] = "1"
 import argparse
 from sim_10nodes.sim_main.sim_algorithm_main.SAEA_FIT_NO_PARRELL import FitnessLS
-from torch.utils.hipify.hipify_python import str2bool
+
+
+def str2bool(v):
+    """Parse a boolean value from a command-line string."""
+    if isinstance(v, bool):
+        return v
+    return str(v).strip().lower() in ("true", "1", "yes", "y", "t")
+
+
 import sys
 import random
 import copy

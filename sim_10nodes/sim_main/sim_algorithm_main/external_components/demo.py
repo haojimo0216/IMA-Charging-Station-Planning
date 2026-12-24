@@ -6,9 +6,9 @@ External Plugin Example:
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Iterable, Any, Tuple, List, Dict
-from sim_saea_50nodes. sim_main .sim_algorithm_main. sim import CustomLocaleLib, TrafficInst
-from sim_saea_50nodes. sim_main .sim_algorithm_main. sim.plugins import *
-from sim_saea_50nodes. sim_main .sim_algorithm_main. sim.statistics import *
+from sim_10nodes.sim_main.sim_algorithm_main.sim import CustomLocaleLib, TrafficInst
+from sim_10nodes.sim_main.sim_algorithm_main.sim.plugins import *
+from sim_10nodes.sim_main.sim_algorithm_main.sim.statistics import *
 
 _L = CustomLocaleLib(["zh_CN","en"])
 _L.SetLanguageLib("zh_CN",

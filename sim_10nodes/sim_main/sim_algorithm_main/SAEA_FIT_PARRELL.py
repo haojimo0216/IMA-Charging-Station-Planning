@@ -8,7 +8,7 @@ import numpy as np
 import random
 from concurrent.futures import ProcessPoolExecutor
 
-import sim_saea_10nodes_depart.sim_main.sim_algorithm_main.sim_single as sim_single
+import sim_10nodes.sim_main.sim_algorithm_main.sim_single as sim_single
 
 import parameter_manager_10node as para
 

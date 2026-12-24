@@ -57,6 +57,14 @@ The problem instance (`cases/std_37nodes/`) contains the SUMO network, the 10 ca
 pip install -r requirements.txt
 ```
 
+`requirements.txt` also installs `feasytools` and `fpowerkit`, which the simulator core depends on.
+
+Smoke test (needs SUMO as well, because the simulator imports `sumolib` at load time):
+
+```bash
+python -c "import sim_10nodes.Algorithm.IMA"
+```
+
 ---
 
 ## Quick start
