@@ -2,7 +2,6 @@
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![SUMO](https://img.shields.io/badge/simulator-SUMO-009900.svg)](https://sumo.dlr.de/)
-[![V2Sim](https://img.shields.io/badge/model-V2Sim-informational.svg)](https://github.com/fmy-xfk/v2sim)
 
 IMA optimises the siting and sizing of electric-vehicle charging stations when every candidate
 layout has to be scored by a microscopic traffic–charging simulation. A layout is a vector
