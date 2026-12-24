@@ -33,7 +33,7 @@ import parameter_manager_10node as PARA
 
 
 # ============================================================
-# Wall-clock profiling for SFGLO (exclusive, non-overlapping)
+# Wall-clock profiling for IMA (exclusive, non-overlapping)
 # ============================================================
 import csv
 import functools
@@ -51,7 +51,7 @@ TIME_COMPONENTS = (
 )
 
 
-class SFGLOTiming:
+class IMATiming:
     """Exclusive elapsed time accounting: nested sections are never double-counted."""
 
     def __init__(self):
@@ -161,10 +161,10 @@ class SFGLOTiming:
         print(f"[Timing] Mean CSV: {average_path}", file=sys.__stdout__)
 
 
-def profile_sfglo_run(run_method):
+def profile_ima_run(run_method):
     @functools.wraps(run_method)
     def decorated(self, *args, **kwargs):
-        self._timing = SFGLOTiming()
+        self._timing = IMATiming()
         # Acquisition/selection also belongs to candidate generation.
         original_selector = globals()["kriging_believer_batch"]
         globals()["kriging_believer_batch"] = self._timing.wrap(
@@ -450,7 +450,7 @@ class Space:
         cost = 0
         for v in x:
             if v != 0:
-                cost += PARA.COST_3 + PARA.PILE_RANK_SFGLO[v] * PARA.COST_4
+                cost += PARA.COST_3 + PARA.PILE_RANK_IMA[v] * PARA.COST_4
         return cost
 
     def sample_station_type(self):
@@ -563,7 +563,7 @@ class Space:
         seen = set()
 
         try:
-            single_max_cost = PARA.COST_3 + PARA.PILE_RANK_SFGLO[2] * PARA.COST_4
+            single_max_cost = PARA.COST_3 + PARA.PILE_RANK_IMA[2] * PARA.COST_4
         except Exception:
             single_max_cost = 1.0
 
@@ -748,15 +748,15 @@ def compute_cost(x):
     cost = 0
     for v in x:
         if v != 0:
-            cost += PARA.COST_3 + PARA.PILE_RANK_SFGLO[v] * PARA.COST_4
+            cost += PARA.COST_3 + PARA.PILE_RANK_IMA[v] * PARA.COST_4
     return cost
 
 
 def compute_cost_batch(cand):
     # cand shape: (N, 10)
     cost = np.zeros(len(cand))
-    cost += (cand == 1).sum(axis=1) * (PARA.COST_3 + PARA.PILE_RANK_SFGLO[1] * PARA.COST_4)
-    cost += (cand == 2).sum(axis=1) * (PARA.COST_3 + PARA.PILE_RANK_SFGLO[2] * PARA.COST_4)
+    cost += (cand == 1).sum(axis=1) * (PARA.COST_3 + PARA.PILE_RANK_IMA[1] * PARA.COST_4)
+    cost += (cand == 2).sum(axis=1) * (PARA.COST_3 + PARA.PILE_RANK_IMA[2] * PARA.COST_4)
     return cost
 
 
@@ -1977,7 +1977,7 @@ class EvoFusionUltimate:
                 child = np.concatenate([child_cont, np.array(child_cat)]) if len(child_cat) > 0 else child_cont
 
                 beta = np.random.uniform(0, 1, size=cont_len)
-                mutate_site = [1 if beta[i] < PARA.MUTATE_RADIO_SFGLO else 0 for i in range(cont_len)]
+                mutate_site = [1 if beta[i] < PARA.MUTATE_RADIO_IMA else 0 for i in range(cont_len)]
                 mutate_indices = [idx for idx, value in enumerate(mutate_site) if value == 1]
                 if mutate_indices is not None:
                     for ind in mutate_indices:
@@ -1999,7 +1999,7 @@ class EvoFusionUltimate:
             LS_list = []
             elites = sorted(
                 self.history, key=lambda h: h['y'], reverse=True
-            )[:max(1, min(PARA.ELITE_NUM_SFGLO, len(self.history)))]
+            )[:max(1, min(PARA.ELITE_NUM_IMA, len(self.history)))]
 
             seen = set()
 
@@ -2551,7 +2551,7 @@ class EvoFusionUltimate:
 
                 ind_best_lst, y_best_lst = self.select_unique_ls_solutions(
                     self.history,
-                    PARA.TOP_K_SFGLO
+                    PARA.TOP_K_IMA
                 )
 
                 if self.verbose:
@@ -2573,7 +2573,7 @@ def parse_args_rough():
                         default=PARA.CANDIDATE_CS_NAMES)
     parser.add_argument('--selected_cs_names', type=list, default=[])
     parser.add_argument('--selected_cs_piles', type=list, default=[])
-    parser.add_argument('--cs_piles_rank', type=list, default=PARA.PILE_RANK_SFGLO)
+    parser.add_argument('--cs_piles_rank', type=list, default=PARA.PILE_RANK_IMA)
     parser.add_argument('--max_piles', type=int, default=PARA.MAX_PILES)
     parser.add_argument('--min_piles', type=int, default=PARA.MIN_PILES)
     parser.add_argument('--candidate_cs_num', type=int, default=PARA.DIM)
@@ -2604,7 +2604,7 @@ def parse_args_refine():
                         default=PARA.CANDIDATE_CS_NAMES)
     parser.add_argument('--selected_cs_names', type=list, default=[])
     parser.add_argument('--selected_cs_piles', type=list, default=[])
-    parser.add_argument('--cs_piles_rank', type=list, default=PARA.PILE_RANK_SFGLO)
+    parser.add_argument('--cs_piles_rank', type=list, default=PARA.PILE_RANK_IMA)
     parser.add_argument('--max_piles', type=int, default=PARA.MAX_PILES)
     parser.add_argument('--min_piles', type=int, default=PARA.MIN_PILES)
     parser.add_argument('--candidate_cs_num', type=int, default=PARA.DIM)
@@ -2619,7 +2619,6 @@ def parse_args_refine():
     parser.add_argument('--time_limit', type=int, default=PARA.RUN_TIME_LIMIT)
     parser.add_argument('--vehcount', type=int, default=3000)
     parser.add_argument('--seed_num', type=int, default=1)
-    # parser.add_argument('--d_path', type=str, default="E:\\JinQingRui\\SF_GLO\\sim_saea_50nodes\\sim_main\\sim_algorithm_main\\cases\\std_Yancheng")
     parser.add_argument('--d_path', type=str,
                         default=CASE_10nodes)
 
@@ -2660,7 +2659,7 @@ def compute_cost_rough(x):
     cost = 0
     for v in x:
         if v != 0:
-            cost += PARA.COST_3 + PARA.PILE_RANK_SFGLO[v] * PARA.COST_4
+            cost += PARA.COST_3 + PARA.PILE_RANK_IMA[v] * PARA.COST_4
     return cost
 
 
@@ -2682,14 +2681,14 @@ def refine_to_rough_x(x):
     return routh_lst
 
 
-class RunSFGLO:
+class RunIMA:
     def __init__(self, seed, ev_count, max_evaluations, nodes):
         self.seed = seed
         self.ev_count = ev_count
         self.max_evaluations = max_evaluations
         self.nodes = nodes
 
-    @profile_sfglo_run
+    @profile_ima_run
     def run(self):
         args_refine = parse_args_refine()
         args_rough = parse_args_rough()
@@ -2729,7 +2728,7 @@ class RunSFGLO:
 
         log_file = os.path.join(
             log_o_path,
-            f"SFGLO_seed{self.seed}_{timestamp}.csv"
+            f"IMA_seed{self.seed}_{timestamp}.csv"
         )
 
         # initialize csv
@@ -2742,8 +2741,6 @@ class RunSFGLO:
                 "history_best,"
                 "best_solution\n"
             )
-        # args_rough.o_path = f"E:\\JinQingRui\\SF_GLO\\result\\nodes_{self.nodes}_seed_{self.seed}_evcounts_{self.ev_count}\\SF_GLO_max_evaluations_{self.max_evaluations}\\SAEA_ems"
-        # args_refine.o_path = f"E:\\JinQingRui\\SF_GLO\\result\\nodes_{self.nodes}_seed_{self.seed}_evcounts_{self.ev_count}\\SF_GLO_max_evaluations_{self.max_evaluations}\\SAEA_ems_ls"
         fs = FitnessEVCL(args_rough)
         fs_ls = FitnessLS(args_refine)
         # Do not monkey-patch FitnessEVCL/FitnessLS methods here.
@@ -2935,6 +2932,6 @@ class RunSFGLO:
 
 
 if __name__ == "__main__":
-    run_SFGLO = RunSFGLO(seed=1, ev_count=3000, max_evaluations=2000, nodes=10)
-    best_ind, best_f = run_SFGLO.run()
+    run_IMA = RunIMA(seed=1, ev_count=3000, max_evaluations=2000, nodes=10)
+    best_ind, best_f = run_IMA.run()
 

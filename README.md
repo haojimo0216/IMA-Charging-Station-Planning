@@ -70,8 +70,8 @@ python -m sim_10nodes.Algorithm.IMA
 The entry point is at the bottom of `sim_10nodes/Algorithm/IMA.py`:
 
 ```python
-run_SFGLO = RunSFGLO(seed=1, ev_count=3000, max_evaluations=2000, nodes=10)
-best_ind, best_f = run_SFGLO.run()
+run_IMA = RunIMA(seed=1, ev_count=3000, max_evaluations=2000, nodes=10)
+best_ind, best_f = run_IMA.run()
 ```
 
 Logs (per-generation fitness, best solution, timing breakdown) are written to
@@ -86,7 +86,7 @@ All tunables live in `parameter_manager_10node.py`:
 | Parameter | Meaning |
 |-----------|---------|
 | `DIM` | number of candidate sites (10) |
-| `PILE_RANK_SFGLO` | pile ladder per site: `0 / 15 / 30` |
+| `PILE_RANK_IMA` | pile ladder per site: `0 / 15 / 30` |
 | `BUDGET`, `COST_3`, `COST_4` | construction budget and constraint cost per site / per pile |
 | `INVEST_ALPHA`, `VALUE_OF_*` | weights of investment, detour and waiting time in the objective |
 | `BATCH_SIZE`, `NUM_CANDIDATES_SAEA` | real evaluations and candidates per generation |

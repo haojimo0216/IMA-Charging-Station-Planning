@@ -3,8 +3,8 @@
 # ------------------------------------------------------------
 # Solution encoding (DIM = 10, index 0..9 maps to CS1..CS10):
 #   0 = do not build
-#   1 = build, 15 piles  (PILE_RANK_SFGLO[1])
-#   2 = build, 30 piles  (PILE_RANK_SFGLO[2])
+#   1 = build, 15 piles  (PILE_RANK_IMA[1])
+#   2 = build, 30 piles  (PILE_RANK_IMA[2])
 #
 # Two cost models coexist and serve different purposes:
 #   (1) Constraint cost (used by initialization / feasibility check):
@@ -19,7 +19,7 @@
 DIM = 10            # number of candidate sites (CS1..CS10)
 MAX_BUILD = 10      # maximum number of stations that may be built
 MIN_PILES = 5       # minimum piles per station (lower bound of local search)
-MAX_PILES = 30      # maximum piles per station (= PILE_RANK_SFGLO[2])
+MAX_PILES = 30      # maximum piles per station (= PILE_RANK_IMA[2])
 
 COST_3 = 25         # constraint cost: fixed cost per station
 COST_4 = 4          # constraint cost: cost per charging pile
@@ -57,7 +57,7 @@ RANDOMIZE_PBUY = False  # whether the power purchase decision is randomized
 CANDIDATE_CS_NAMES = ["CS1", "CS2", "CS3", "CS4", "CS5",
                       "CS6", "CS7", "CS8", "CS9", "CS10"]
 
-PILE_RANK_SFGLO = [0, 15, 30]   # encoded value -> number of piles
+PILE_RANK_IMA = [0, 15, 30]   # encoded value -> number of piles
 PILE_RANK_ENCODE = [0, 1, 2]    # set of legal encoded values
 
 variables = [
@@ -96,9 +96,9 @@ BATCH_SIZE = 50                 # number of real evaluations per generation
 NUM_CANDIDATES_SAEA = 100       # number of candidates proposed per generation
 LS_NUM_SAEA = 5                 # trigger local search after this many stagnant evaluations
 
-ELITE_NUM_SFGLO = 5             # number of elite solutions forwarded to local search
-MUTATE_RADIO_SFGLO = 0.1        # mutation probability
-TOP_K_SFGLO = 5                 # number of elites entering the local search
+ELITE_NUM_IMA = 5             # number of elite solutions forwarded to local search
+MUTATE_RADIO_IMA = 0.1        # mutation probability
+TOP_K_IMA = 5                 # number of elites entering the local search
 STEP_MAX_MINUS = 5              # max piles removed in one local-search step
 STEP_MAX_ADDS = 5               # max piles added in one local-search step
 MAX_LS_EVA = 888                # evaluation budget of the local search
