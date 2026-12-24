@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <scs name="scs_-519404764#4" edge="-519404764#4" slots="10" bus="B3_28" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_891786833" edge="891786833" slots="10" bus="B1_2" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_490163374#0" edge="490163374#0" slots="10" bus="B4_19" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_684871584#1" edge="684871584#1" slots="10" bus="B1_3" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-640210766#1" edge="-640210766#1" slots="10" bus="B1_3" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_892271529#5" edge="892271529#5" slots="10" bus="B1_23" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-540296240#0" edge="-540296240#0" slots="10" bus="B4_31" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_687807626#2" edge="687807626#2" slots="10" bus="B2_11" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-139762401#1" edge="-139762401#1" slots="10" bus="B1_24" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-540273696#0" edge="-540273696#0" slots="10" bus="B3_15" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_1427655157#0" edge="1427655157#0" slots="10" bus="B1_2" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_720392790#1" edge="720392790#1" slots="10" bus="B1_2" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_834997573#2" edge="834997573#2" slots="10" bus="B1_23" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_893339138#1" edge="893339138#1" slots="10" bus="B2_11" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_892207857" edge="892207857" slots="10" bus="B2_11" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_890564602" edge="890564602" slots="10" bus="B2_12" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-1380478770#1" edge="-1380478770#1" slots="10" bus="B3_15" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-1569624853" edge="-1569624853" slots="10" bus="B1_23" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_834997705" edge="834997705" slots="10" bus="B1_23" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_890564596#3-AddedOffRampEdge" edge="890564596#3-AddedOffRampEdge" slots="10" bus="B2_9" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-1578383263" edge="-1578383263" slots="10" bus="B2_3" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-1380472734" edge="-1380472734" slots="10" bus="B3_15" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_556677769" edge="556677769" slots="10" bus="B2_11" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_1575982397#1" edge="1575982397#1" slots="10" bus="B1_2" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+  <scs name="scs_-834929201" edge="-834929201" slots="10" bus="B1_23" v2galloc="Average">
+    <pbuy>
+      <item btime="0" price="1.0" />
+    </pbuy>
+    <psell>
+      <item btime="0" price="0" />
+    </psell>
+  </scs>
+</root>

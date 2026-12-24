@@ -8,7 +8,8 @@ layout has to be scored by a microscopic traffic–charging simulation. A layout
 $x \in \{0,1,2\}^{N_c}$ over the candidate sites (no station / intermediate / maximum number of
 piles), and the objective is a weighted social cost — construction investment plus EV waiting and
 detour time — subject to a construction budget. This repository provides the **10-3k-37node**
-instance: 10 candidate sites, 3 000 EVs and a 37-node road network.
+instance (10 candidate sites, 3 000 EVs, a 37-node road network) together with the Yancheng and
+Panyu road-network cases; networks for other regions can be built from OpenStreetMap data.
 
 ## Method
 
@@ -33,6 +34,7 @@ The three stages repeat until the evaluation budget is exhausted.
 | `sim_main/sim_algorithm_main/SAEA_FIT_*.py` | Parallel / serial evaluation wrappers |
 | `sim_main/sim_algorithm_main/sim/` | Simulation kernel (traffic, charging, grid) |
 | `sim_main/sim_algorithm_main/cases/std_37nodes/` | 10-site instance: 37-node network, grid, EV demand |
+| `cases/Yancheng/`, `cases/Panyu/` | Yancheng and Panyu road-network cases (SUMO net, poly, grid, FCS/SCS, demand) |
 | `parameter_manager_10node.py` | All tunable parameters |
 
 The instance uses a pile ladder of $\{0, 15, 30\}$ and simulates one day at a 15-min step.
