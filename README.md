@@ -94,6 +94,32 @@ All tunables live in `parameter_manager_10node.py`:
 
 ---
 
+## References
+
+The following works can be used as references for developing the simulation model:
+
+- Qian et al. (2025). [**V2Sim**](https://github.com/fmy-xfk/v2sim).
+  *IEEE Transactions on Smart Grid*.
+  [DOI](https://doi.org/10.1109/TSG.2025.3560976)
+
+- Abibou et al. (2026). Hybrid deep reinforcement learning for optimizing
+  electric vehicle charging station placement: Multi agent-based
+  simulations using real-world data.
+  *Sustainable Cities and Society*, 144, 107398.
+  [DOI](https://doi.org/10.1016/j.scs.2026.107398)
+
+- Bedogni et al. (2016). An Integrated Simulation Framework to Model
+  Electric Vehicle Operations and Services.
+  *IEEE Transactions on Vehicular Technology*, 65(8), 5900–5917.
+  [DOI](https://doi.org/10.1109/TVT.2015.2453125)
+
+- Liu et al. (2024). Bayesian optimization for battery electric vehicle
+  charging station placement by agent-based demand simulation.
+  *Applied Energy*, 375, 123975.
+  [DOI](https://doi.org/10.1016/j.apenergy.2024.123975)
+
+---
+
 ## Citation
 
 If you use this code, please cite the paper associated with this repository.
