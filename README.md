@@ -7,8 +7,7 @@ IMA optimises the siting and sizing of electric-vehicle charging stations when e
 layout has to be scored by a microscopic traffic–charging simulation. A layout is a vector
 $x \in \{0,1,2\}^{N_c}$ over the candidate sites (no station / intermediate / maximum number of
 piles), and the objective is a weighted social cost — construction investment plus EV waiting and
-detour time — subject to a construction budget. Since one evaluation costs a full day of simulation,
-the problem is an expensive black-box optimisation with a tight evaluation budget.
+detour time — subject to a construction budget. 
 
 ## Method
 
