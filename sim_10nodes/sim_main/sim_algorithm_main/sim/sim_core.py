@@ -7,8 +7,6 @@ from typing import Any, Dict, Optional, Union
 from feasytools import ArgChecker, time2str  # , FEasyTimer
 from pathlib import Path
 
-from tensorflow.python.ops.numpy_ops.np_math_ops import append
-
 from .plotkit import AdvancedPlot
 from .plugins import *
 from .statistics import *

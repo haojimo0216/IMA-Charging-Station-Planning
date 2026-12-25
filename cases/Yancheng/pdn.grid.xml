@@ -1,4 +1,4 @@
-<grid Sb="1.0MVA" Ub="35.0kV">
+<grid Sb="1.0MVA" Ub="35.0kV" projection="+proj=utm +zone=51 +ellps=WGS84 +datum=WGS84 +units=m +no_defs" netOffset="-220063.82,-3674978.46">
 <bus ID="B0_1" Lat="33.230329" Lon="120.075411" V="1.1">
 <Pd const="0.0MW" />
 <Qd const="0.0Mvar" />

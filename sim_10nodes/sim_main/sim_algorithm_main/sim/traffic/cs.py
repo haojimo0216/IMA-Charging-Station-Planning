@@ -184,7 +184,7 @@ class CS(ABC):
         self._name: str = name
         self._slots: int = slots
         self._node: str = bus
-        self._offline: RangeList = RangeList(offline)
+        self._offline: RangeList = offline if isinstance(offline, RangeList) else RangeList(offline)
         self._manual_offline: Optional[bool] = None
         self._pbuy: OverrideFunc = OverrideFunc(makeFunc(*price_buy))
         self._psell: Optional[OverrideFunc] = (

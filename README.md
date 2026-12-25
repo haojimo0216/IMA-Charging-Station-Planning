@@ -41,11 +41,24 @@ The instance uses a pile ladder of $\{0, 15, 30\}$ and simulates one day at a 15
 
 ## Install and run
 
-Python >= 3.9 and [SUMO](https://sumo.dlr.de/docs/Installing.html) are required; SUMO provides
-`traci`, `sumolib` and `libsumo`, so add `%SUMO_HOME%\tools` to `PYTHONPATH`.
+Python >= 3.9 and [SUMO](https://sumo.dlr.de/docs/Installing.html) are required. SUMO supplies
+`traci`, `sumolib` and `libsumo`; since `libsumo` is not built for Windows the code falls back to
+`traci` there automatically.
+
+Install SUMO with either of these options:
 
 ```bash
-pip install -r requirements.txt        # includes feasytools and fpowerkit
+pip install eclipse-sumo                     # recommended: binaries + Python API, no admin rights
+```
+
+or install the official SUMO package from <https://sumo.dlr.de/docs/Installing.html> (Windows
+installer / apt / brew). The code locates SUMO automatically: it uses the `SUMO_HOME` environment
+variable if it is set, otherwise the `sumo` module installed by `eclipse-sumo`. If you install SUMO
+manually and prefer to configure it yourself, set `SUMO_HOME` and add `%SUMO_HOME%\tools` to
+`PYTHONPATH` (and `%SUMO_HOME%\bin` to `PATH`).
+
+```bash
+pip install -r requirements.txt        # includes feasytools, fpowerkit, pyproj, cvxpy, ecos
 python -m sim_10nodes.Algorithm.IMA    # run from the project root
 ```
 

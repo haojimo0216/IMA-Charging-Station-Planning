@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<grid Sb="1.0MVA" Ub="35.0kV">
+<grid Sb="1.0MVA" Ub="35.0kV" projection="+proj=utm +zone=49 +ellps=WGS84 +datum=WGS84 +units=m +no_defs" netOffset="-737383.63,-2512727.24">
   <bus ID="B0_1" Lat="22.904033" Lon="113.363377" V="1.1">
     <Pd const="0.0MW" />
     <Qd const="0.0Mvar" />

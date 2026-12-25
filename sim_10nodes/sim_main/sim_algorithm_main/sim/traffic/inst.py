@@ -1,39 +1,57 @@
 from itertools import chain
 from pathlib import Path
 import platform, random
+import os
+import sys
 import pickle, gzip
 from typing import Sequence, List, Tuple, Dict
+
+
+def _bootstrap_sumo() -> None:
+    """
+    Locate SUMO and expose its tools/ and bin/ directories.
+
+    SUMO_HOME may be set by the installer; otherwise the pip package
+    `eclipse-sumo` provides the same layout and sets SUMO_HOME on import.
+    """
+    if 'SUMO_HOME' not in os.environ:
+        try:
+            import sumo  # noqa: F401  (eclipse-sumo sets SUMO_HOME)
+        except ImportError:
+            pass
+    if 'SUMO_HOME' in os.environ:
+        tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
+        if tools not in sys.path:
+            sys.path.append(tools)
+        bin_dir = os.path.join(os.environ['SUMO_HOME'], 'bin')
+        if os.path.isdir(bin_dir):
+            path_env = os.environ.get('PATH', '')
+            if bin_dir not in path_env.split(os.pathsep):
+                os.environ['PATH'] = bin_dir + os.pathsep + path_env
+
+
+_bootstrap_sumo()
+
 from sumolib.net import readNet, Net
 from sumolib.net.edge import Edge
 from feasytools import PQueue, Point  # , FEasyTimer
-import sys
 from .trip import TripsLogger
 from .cslist import *
 from .ev import *
 from .win_vis import WINDOWS_VISUALIZE
 from .utils import random_string, TWeights
 
-if platform.system() == "Linux":
-    import libsumo as traci
-else:  # Windows & Mac
-    if WINDOWS_VISUALIZE:
+if WINDOWS_VISUALIZE:
+    import traci
+else:
+    # Prefer libsumo for speed, fall back to traci when it is unavailable
+    try:
+        import libsumo as traci
+
+        print("[INFO] libsumo loaded successfully.")
+    except (ImportError, OSError):
+        print("[WARNING] libsumo not found, falling back to traci.")
         import traci
-    else:
-        # 尝试导入 libsumo，如失败则自动改用 traci
-        import os, sys
-
-        if 'SUMO_HOME' in os.environ:
-            tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-            if tools not in sys.path:
-                sys.path.append(tools)
-
-        try:
-            import libsumo as traci
-
-            print("[INFO] libsumo loaded successfully.")
-        except (ImportError, OSError):
-            print("[WARNING] libsumo not found, falling back to traci.")
-            import traci
 
 from traci._simulation import Stage
 

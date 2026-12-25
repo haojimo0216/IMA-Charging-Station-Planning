@@ -4,9 +4,12 @@
 # =====================================================================
 # Python >= 3.9
 #
-# Install SUMO first (traffic simulator):
-#   https://sumo.dlr.de/docs/Installing.html
-#   SUMO ships with traci, sumolib, and libsumo (NOT on PyPI).
+# SUMO (traffic simulator) is required. Two equivalent options:
+#   (a) pip install eclipse-sumo        (provides the binaries as well as
+#                                        traci / sumolib / libsumo)
+#   (b) install SUMO from https://sumo.dlr.de/docs/Installing.html
+# The project locates SUMO through SUMO_HOME, or automatically through the
+# `sumo` module installed by eclipse-sumo.
 #
 # The project's own internal packages live under sim_main/sim_algorithm_main/
 # and are imported as sim.* — do NOT pip install them.
@@ -24,6 +27,10 @@ scikit-learn>=1.0
 ordered-set>=4.0
 feasytools>=0.1.7
 fpowerkit>=0.5.2
+pyproj>=3.3            # required by fpowerkit to project grid coordinates
+requests>=2.27         # imported by sim/trafficgen/csquery.py
+cvxpy>=1.2             # power-flow optimisation of the PDN plugin
+ecos>=2.0              # solver used by cvxpy in fpowerkit
 
 
 # ---------------------------------------------------------------------
@@ -34,24 +41,8 @@ seaborn>=0.12
 openpyxl>=3.0
 pyecharts>=1.9
 
-# Optimisation solvers (used by fgui/mainbox.py and RCPS)
-cvxpy>=1.2
-ecos>=2.0
-
 # Misc utilities
-requests>=2.27
 joblib>=1.1
 packaging>=21.0
 Pillow>=9.0
 pyDOE>=0.3
-
-# Deep learning baseline (sim/sim_core.py, optional)
-tensorflow>=2.8
-
-
-# ---------------------------------------------------------------------
-# SUMO ECOSYSTEM — installed via SUMO distribution, NOT PyPI
-# ---------------------------------------------------------------------
-# traci
-# sumolib
-# libsumo
