@@ -1313,9 +1313,6 @@ class MainBox(Tk):
             plg_set.add("pdn")
             plg_enabled_set.add("pdn")
         
-        # Check if V2G exists
-        if "v2g" not in plg_set:
-            self.sim_plglist.add("v2g", 300, SIM_YES, ALWAYS_ONLINE, {})
         if not self.state.plg:
             self.sim_plglist.save()
         
