@@ -2244,6 +2244,9 @@ class EvoFusionUltimate:
         3. If fewer than top_k distinct selections exist, supplement with
            previously unseen full capacity configurations.
         4. State persists across run() invocations via instance attributes.
+
+        Only budget-feasible solutions (constraint cost <= BUDGET) are
+        eligible; infeasible ones are skipped and the next candidate is used.
         """
 
         if not hasattr(self, "ls_seen_positions"):
@@ -2268,6 +2271,11 @@ class EvoFusionUltimate:
         for h in top_n:
 
             x_enc = np.asarray(h["x_encoded"])
+
+            # constraint check: encoded values are 0/1/2 (0 = no build,
+            # 1 = 15 piles, 2 = 30 piles); skip solutions over budget
+            if self.space.compute_cost(x_enc) > PARA.BUDGET:
+                continue
 
             nonzero_pos = tuple(
                 i for i, val in enumerate(x_enc)
@@ -2299,6 +2307,9 @@ class EvoFusionUltimate:
             for h in top_n:
 
                 x_enc = np.asarray(h["x_encoded"])
+
+                if self.space.compute_cost(x_enc) > PARA.BUDGET:
+                    continue
 
                 full_solution = tuple(x_enc.tolist())
 
